@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe5f0">
+<title>Маленькое признание 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Marck+Script&display=swap');
+:root{--pink:#ff8fbd;--hot:#ed5c9b;--soft:#fff0f6;--ink:#78445e;--lilac:#eadfff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Comfortaa,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#ffe8f2,#f8eaff 55%,#fff0f5);background-size:32px 32px,auto;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:24px 14px;position:relative}
+.card{width:min(100%,560px);padding:clamp(24px,6vw,44px) clamp(20px,6vw,42px);text-align:center;background:#ffffffdf;border:2px solid #fff;border-radius:32px;box-shadow:0 18px 55px #d87ba533;position:relative;z-index:2;backdrop-filter:blur(8px)}
+.tag{display:inline-block;padding:8px 14px;border-radius:99px;background:#fff0f6;color:#e66a9f;font-size:12px;font-weight:700;letter-spacing:.4px}
+h1{font-size:clamp(27px,7vw,42px);line-height:1.25;margin:17px 0 10px;color:#d94f91}
+.sub{font-size:14px;line-height:1.8;margin:0 auto 20px;max-width:390px}
+.mascot{font-size:88px;line-height:1.3;filter:drop-shadow(0 7px 4px #e88ab333);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.question{font-size:19px;font-weight:700;margin:18px 0 22px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;min-height:54px;position:relative}
+.btn{padding:15px 24px;border-radius:99px;font-weight:700;transition:transform .18s,box-shadow .18s}
+.btn:active{transform:scale(.96)}
+.yes{background:linear-gradient(135deg,#ff91bd,#ed5c9b);color:white;box-shadow:0 8px 18px #ed5c9b44}
+.yes:hover{transform:translateY(-3px);box-shadow:0 12px 22px #ed5c9b55}
+.no{background:#fff;color:#c16c94;border:2px solid #ffd2e4}
+.foot{font-size:11px;opacity:.65;margin-top:24px}
+.result{display:none;animation:appear .6s ease both}
+.result.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.love{font-family:'Marck Script',cursive;font-size:clamp(30px,8vw,46px);color:#e45191;margin:14px 0}
+.note{background:#fff4f8;border:1px dashed #f5a9c8;border-radius:20px;padding:18px;line-height:1.8;font-size:14px}
+.again{margin-top:17px;background:#f5eaff;color:#946bb0;padding:12px 18px;border-radius:99px}
+.float{position:fixed;z-index:1;pointer-events:none;bottom:-35px;animation:rise linear forwards;opacity:.85}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.spark{position:absolute;color:#ff9dc5;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{to{transform:scale(1.4);opacity:.45}}
+.music{position:fixed;right:14px;top:14px;z-index:4;background:#ffffffd9;color:#d65d95;border:1px solid #ffd1e3;border-radius:99px;padding:10px 13px;font-size:12px;box-shadow:0 5px 15px #d87ba522}
+@media(max-width:390px){.card{border-radius:25px}.mascot{font-size:72px}.btn{padding:14px 20px}}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" aria-label="Включить романтические звуки">♫ Нежный звук: выкл.</button>
+<div class="wrap">
+  <span class="spark" style="top:10%;left:9%;font-size:25px">✦</span>
+  <span class="spark" style="top:17%;right:10%;font-size:19px;animation-delay:.7s">♡</span>
+  <span class="spark" style="bottom:13%;left:12%;font-size:22px;animation-delay:1s">✧</span>
+  <main class="card">
+    <div class="tag">♡ маленькое послание для тебя ♡</div>
+    <div class="mascot" id="mascot">૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
+    <section id="intro">
+      <h1>Привет, милая! 💗</h1>
+      <p class="sub">Я приготовил(а) для тебя кое-что особенное… Немного милоты, щепотку магии и очень важный вопрос.</p>
+      <div class="question">Ты станешь моей валентинкой? 💌</div>
+      <div class="actions">
+        <button class="btn yes" id="yesBtn">Да, конечно! 💞</button>
+        <button class="btn no" id="noBtn">Нет 🙈</button>
+      </div>
+      <div class="foot">сделано с любовью и розовыми сердечками ♡</div>
+    </section>
+    <section class="result" id="result">
+      <h1>Урааа! 💖</h1>
+      <div class="love">Ты — моё самое милое чудо!</div>
+      <div class="note">Пусть каждый твой день будет наполнен теплом, улыбками и маленькими чудесами. Ты заслуживаешь всего самого прекрасного. Спасибо, что делаешь этот мир чуточку ярче! 🌸<br><br><b>Обнимаю крепко-крепко! ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</b></div>
+      <button class="again" id="againBtn">Посмотреть ещё раз ♡</button>
+      <div class="foot">счастливого Дня святого Валентина! 🎀</div>
+    </section>
+  </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const noBtn=$('noBtn');
+let noCount=0;
+function moveNo(){
+  noCount++;
+  const phrases=['Не-а? 🥺','Подумай ещё! 💗','Ну пожааалуйста!','Точно-точно? 🙈','Попробуй нажать «Да» 💞'];
+  noBtn.textContent=phrases[Math.min(noCount-1,phrases.length-1)];
+  noBtn.style.transform=`translate(${Math.random()*90-45}px,${Math.random()*50-25}px)`;
+}
+noBtn.addEventListener('mouseenter',moveNo);
+noBtn.addEventListener('click',moveNo);
+function burst(){
+  const symbols=['💗','💕','💖','🌸','♡','✨','🎀'];
+  for(let i=0;i<34;i++){
+    const el=document.createElement('span');el.className='float';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';el.style.fontSize=(16+Math.random()*22)+'px';el.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),6500);
+  }
+}
+$('yesBtn').addEventListener('click',()=>{
+  $('intro').style.display='none';$('result').classList.add('show');$('mascot').textContent='(づ｡◕‿‿◕｡)づ';burst();
+});
+$('againBtn').addEventListener('click',()=>{
+  $('result').classList.remove('show');$('intro').style.display='block';$('mascot').textContent='૮ ˶ᵔ ᵕ ᵔ˶ ა';noBtn.textContent='Нет 🙈';noBtn.style.transform='';noCount=0;
+});
+let audioCtx=null,osc=null,gain=null,playing=false;
+$('musicBtn').addEventListener('click',()=>{
+  if(!playing){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){$('musicBtn').textContent='♫ Звук недоступен';return;}
+    audioCtx=new AC();gain=audioCtx.createGain();gain.gain.value=.025;gain.connect(audioCtx.destination);
+    osc=audioCtx.createOscillator();osc.type='sine';osc.frequency.value=523.25;osc.connect(gain);osc.start();
+    playing=true;$('musicBtn').textContent='♫ Нежный звук: вкл.';
+  }else{
+    osc.stop();audioCtx.close();playing=false;$('musicBtn').textContent='♫ Нежный звук: выкл.';
+  }
+});
+</script>
+</body>
+</html>
